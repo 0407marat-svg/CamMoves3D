@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" data-type="software">
+<head>
+<meta charset="utf-8">
+<title>CamMoves3D — Support</title>
+<meta name="claude:search" content="Support page for the CamMoves3D iPhone virtual camera app and its plugins for Blender, Unreal Engine, Cinema 4D, Unity and Maya. Troubleshooting for connection over Wi-Fi and USB, purchase restore, and contact details, in English and Russian.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="icon-64.png">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.contact{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px;margin:26px 0 10px}
+.contact p{margin:.3em 0;color:var(--ink)}
+.doc details ol,.doc details ul{margin:10px 0 0}
+</style>
+</head>
+<body>
+<a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="ru">К содержимому</span></a>
+<nav class="nav" aria-label="Main"><div class="wrap">
+  <a class="brand" href="index.html"><img src="logo.webp" alt="" width="32" height="32">CamMoves3D</a>
+  <ul id="menu"><li><a href="index.html#plugins"><span lang="en">Plugins</span><span lang="ru">Плагины</span></a></li><li><a href="support.html"><span lang="en">Support</span><span lang="ru">Поддержка</span></a></li><li><a href="privacy.html"><span lang="en">Privacy</span><span lang="ru">Конфиденциальность</span></a></li></ul>
+  <div class="right"><div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="ru">RU</button></div>
+  <a class="btn btn--main" href="index.html#plugins"><span lang="en">Download the plugins</span><span lang="ru">Скачать плагины</span></a></div>
+</div></nav>
+
+<main class="doc" id="main">
+  <h1><span lang="en">Support</span><span lang="ru">Поддержка</span></h1>
+  <p><span lang="en">Most problems are solved by the steps below. If not, write to us and include your iPhone model, iOS version, the 3D app and its version.</span><span lang="ru">Большинство проблем решается шагами ниже. Если нет — напиши нам и укажи модель iPhone, версию iOS, 3D-программу и её версию.</span></p>
+
+  <div class="contact">
+    <p><strong><span lang="en">Contact</span><span lang="ru">Связь</span></strong></p>
+    <p>E-mail: <a id="mail" class="link" href="mailto:cammoves3d.support@gmail.com">cammoves3d.support@gmail.com</a></p>
+    <p><span lang="en">We answer within 2 business days, in English or Russian.</span><span lang="ru">Отвечаем в течение 2 рабочих дней на русском или английском.</span></p>
+  </div>
+
+  <h2><span lang="en">Connection</span><span lang="ru">Подключение</span></h2>
+  <div id="conn"></div>
+
+  <h2><span lang="en">Purchase and trial</span><span lang="ru">Покупка и пробный период</span></h2>
+  <div id="buy"></div>
+
+  <h2><span lang="en">Recording and preview</span><span lang="ru">Запись и превью</span></h2>
+  <div id="rec"></div>
+</main>
+
+<footer class="closing" id="contact"><div class="wrap"><div class="fine" style="margin-top:0;border:0;padding:0"><a class="link" href="index.html">CamMoves3D</a><a class="link" href="support.html"><span lang="en">Support</span><span lang="ru">Поддержка</span></a><a class="link" href="privacy.html"><span lang="en">Privacy policy</span><span lang="ru">Конфиденциальность</span></a><span>© 2026 CamMoves3D</span></div></div></footer>
+<script src="site.js"></script>
+<script>
+{
+const S={
+ conn:[
+  ['The phone does not see the computer','Телефон не видит компьютер',
+   ['Press Start in the CamMoves3D panel of your 3D app first.','Phone and computer must be on the same Wi-Fi network (guest networks often block devices from seeing each other).','On iPhone: Settings → Privacy & Security → Local Network → turn on CamMoves3D.','On Windows: allow the 3D app in Windows Firewall for private networks.','Still nothing? Connect by USB cable, or scan the QR code shown in the plugin panel.'],
+   ['Сначала нажми Start в панели CamMoves3D в 3D-программе.','Телефон и компьютер должны быть в одной сети Wi-Fi (гостевые сети часто не дают устройствам видеть друг друга).','На iPhone: Настройки → Конфиденциальность и безопасность → Локальная сеть → включи CamMoves3D.','На Windows: разреши 3D-программу в брандмауэре для частных сетей.','Всё равно нет? Подключись по USB-кабелю или отсканируй QR-код из панели плагина.']],
+  ['The connection dropped or freezes','Связь пропала или подвисает',
+   ['Close CamMoves3D completely (swipe it up in the app switcher) and open it again. It reconnects by itself.','In the 3D app press Stop, then Start.','Use a USB cable for the most stable link and the lowest delay.'],
+   ['Полностью закрой CamMoves3D (смахни вверх в переключателе приложений) и открой снова — он переподключится сам.','В 3D-программе нажми Stop, потом Start.','Для самой стабильной связи и минимальной задержки используй USB-кабель.']],
+  ['USB cable does not work on Windows','USB-кабель не работает на Windows',
+   ['Install iTunes or the Apple Devices app, so Windows can talk to the iPhone.','Unlock the phone and tap Trust when it asks.'],
+   ['Установи iTunes или приложение Apple Devices, чтобы Windows могла общаться с iPhone.','Разблокируй телефон и нажми «Доверять», когда спросит.']]
+ ],
+ buy:[
+  ['When does the trial start?','Когда начинается пробный период?',
+   ['The 24-hour trial starts the first time the app connects to a computer, not at install.','When it ends, the app asks for the one-time Pro purchase.'],
+   ['24 часа пробного периода начинаются с первого подключения к компьютеру, а не с установки.','Когда они закончатся, приложение предложит разовую покупку Pro.']],
+  ['I bought Pro but the app still asks to pay','Купил Pro, а приложение снова просит оплату',
+   ['Open the purchase screen and tap “Restore purchases”. Use the same Apple ID you bought with.','After purchase, if the link to the computer does not come back, close the app completely and open it again.'],
+   ['Открой экран покупки и нажми «Восстановить покупки». Нужен тот же Apple ID, с которого была покупка.','Если после покупки связь с компьютером не вернулась — полностью закрой приложение и открой снова.']],
+  ['Refunds','Возврат денег',
+   ['Purchases are processed by Apple. Request a refund at reportaproblem.apple.com.'],
+   ['Покупки обрабатывает Apple. Запросить возврат можно на reportaproblem.apple.com.']]
+ ],
+ rec:[
+  ['The camera drifts or jumps','Камера уплывает или прыгает',
+   ['Give the phone light and texture to look at: a blank white wall or darkness confuses tracking.','Press “Home” to recenter the camera, and raise Smoothing in settings.'],
+   ['Дай телефону свет и фактуру: белая стена или темнота сбивают трекинг.','Нажми «Домой», чтобы вернуть камеру в центр, и увеличь сглаживание в настройках.']],
+  ['Preview on the phone is slow','Превью на телефоне тормозит',
+   ['Keep the 3D app window visible on the computer. Some apps slow down in the background.','Lower the preview quality in the app settings, or switch to USB.'],
+   ['Держи окно 3D-программы видимым на компьютере — некоторые программы тормозят в фоне.','Снизь качество превью в настройках приложения или подключись по USB.']],
+  ['Where is my recorded take?','Где записанный дубль?',
+   ['Blender: an Action on the camera. Unreal: a Level Sequence named CamMoves_Take. Cinema 4D: animation tracks on the camera. Unity: an .anim clip. Maya: keys on the camera transform.'],
+   ['Blender: Action на камере. Unreal: Level Sequence с именем CamMoves_Take. Cinema 4D: дорожки анимации на камере. Unity: клип .anim. Maya: ключи на трансформе камеры.']]
+ ]
+};
+for(const k in S) document.getElementById(k).innerHTML=S[k].map(q=>`<details><summary><span lang="en">${q[0]}</span><span lang="ru">${q[1]}</span></summary><ol>${q[2].map((x,i)=>`<li><span lang="en">${x}</span><span lang="ru">${q[3][i]}</span></li>`).join('')}</ol></details>`).join('');
+}
+</script>
+</body>
+</html>
