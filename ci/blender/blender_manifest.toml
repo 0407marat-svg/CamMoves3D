@@ -1,0 +1,17 @@
+schema_version = "1.0.0"
+
+id = "phonecam"
+version = "0.6.1"
+name = "CamMoves3D"
+tagline = "Move your iPhone, move the Blender camera"
+maintainer = "Marat Jaxymbetov"
+type = "add-on"
+
+blender_version_min = "4.2.0"
+license = ["SPDX:GPL-3.0-or-later"]
+platforms = ["windows-x64", "windows-arm64"]
+
+
+[permissions]
+network = "Connect to the CamMoves3D iPhone app over Wi-Fi and USB"
+files = "Temporary preview frame"

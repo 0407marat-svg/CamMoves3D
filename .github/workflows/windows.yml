@@ -1,0 +1,57 @@
+name: Windows check
+on:
+  push:
+    branches: [win-ci]
+  workflow_dispatch:
+
+jobs:
+  core:
+    name: Core (Maya / Cinema 4D / Unreal) · Python ${{ matrix.python }}
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.10', '3.11', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Allow Python through the firewall
+        shell: pwsh
+        run: New-NetFirewallRule -DisplayName "cm-ci" -Direction Inbound -Action Allow -Protocol UDP -LocalPort 5353,9577 | Out-Null
+      - name: Run core test
+        run: python ci/test_core.py
+
+  unity-mdns:
+    name: Unity mDNS beacon (C#)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Allow through the firewall
+        shell: pwsh
+        run: New-NetFirewallRule -DisplayName "cm-ci" -Direction Inbound -Action Allow -Protocol UDP -LocalPort 5353 | Out-Null
+      - name: Build and run
+        run: dotnet run --project ci/unity_mdns -c Release
+
+  blender:
+    name: Blender add-on on Windows
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender
+        run: choco install blender -y --no-progress
+      - name: Allow through the firewall
+        shell: pwsh
+        run: New-NetFirewallRule -DisplayName "cm-ci" -Direction Inbound -Action Allow -Protocol UDP -LocalPort 5353 | Out-Null
+      - name: Install the add-on zip and test it
+        shell: pwsh
+        run: |
+          $b = (Get-ChildItem "C:\Program Files\Blender Foundation" -Recurse -Filter blender.exe | Select-Object -First 1).FullName
+          Write-Host "Blender: $b"
+          & $b --version
+          Compress-Archive -Path ci/blender/* -DestinationPath phonecam.zip
+          & $b --command extension install-file -r user_default -e phonecam.zip
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          & $b -b --python-exit-code 1 --python ci/test_blender.py
+          if ($LASTEXITCODE -ne 0) { exit 1 }
