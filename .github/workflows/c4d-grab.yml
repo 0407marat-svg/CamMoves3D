@@ -1,0 +1,61 @@
+name: Cinema 4D grab module (Windows)
+on:
+  push:
+    branches: [win-ci]
+    paths: ['ci/c4d_grab/**', '.github/workflows/c4d-grab.yml']
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build cammoves.grab.xlib · Windows x64 · C4D 2027 SDK
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # SDK is downloaded from Maxon's public downloads page at build time, it is not stored in this repo.
+      - name: Download Cinema 4D C++ SDK 2027.0.0 (developers.maxon.net)
+        shell: pwsh
+        run: |
+          curl.exe -fsSL -o sdk_ext.zip https://developers.maxon.net/downloads/Cinema_4D_CPP_SDK_2027_0_0.zip
+          "downloaded: $((Get-Item sdk_ext.zip).Length) bytes"
+          New-Item -ItemType Directory sdk_ext | Out-Null
+          tar -xf sdk_ext.zip -C sdk_ext
+          $root = Get-ChildItem sdk_ext -Recurse -Filter CMakeLists.txt |
+                  Where-Object { Test-Path (Join-Path $_.DirectoryName 'frameworks') } |
+                  Select-Object -First 1
+          if (-not $root) {
+            $inner = Get-ChildItem sdk_ext -Recurse -Filter sdk.zip | Select-Object -First 1
+            if (-not $inner) { Get-ChildItem sdk_ext -Recurse -Depth 2 | Select-Object -Expand FullName; throw "SDK layout not recognised" }
+            New-Item -ItemType Directory sdk | Out-Null
+            tar -xf $inner.FullName -C sdk
+            $root = Get-ChildItem sdk -Recurse -Filter CMakeLists.txt |
+                    Where-Object { Test-Path (Join-Path $_.DirectoryName 'frameworks') } |
+                    Select-Object -First 1
+          }
+          "SDK root: $($root.DirectoryName)"
+          "SDK_ROOT=$($root.DirectoryName)" | Out-File $env:GITHUB_ENV -Append -Encoding utf8
+          cmake --version
+
+      - name: Configure
+        shell: pwsh
+        run: cmake -S "$env:SDK_ROOT" -B build -A x64 "-DMAXON_SDK_MODULES_DIR=${{ github.workspace }}/ci/c4d_grab"
+
+      - name: Build
+        shell: pwsh
+        run: cmake --build build --config Release --target cammoves.grab -- /m
+
+      - name: Collect
+        shell: pwsh
+        run: |
+          $x = Get-ChildItem build, "$env:SDK_ROOT" -Recurse -Filter cammoves.grab.xlib -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $x) { throw "cammoves.grab.xlib not produced" }
+          New-Item -ItemType Directory out/cammoves.grab | Out-Null
+          Copy-Item $x.FullName out/cammoves.grab/
+          "built: $($x.FullName) $($x.Length) bytes"
+          (Get-FileHash out/cammoves.grab/cammoves.grab.xlib -Algorithm SHA256).Hash
+          dumpbin /headers out/cammoves.grab/cammoves.grab.xlib 2>$null | Select-String 'machine' | Select-Object -First 1
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cammoves.grab-windows-x64
+          path: out/
