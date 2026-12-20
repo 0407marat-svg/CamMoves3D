@@ -7,7 +7,7 @@ on:
 
 jobs:
   build:
-    name: Build cammoves.grab.xlib · Windows x64 · C4D 2027 SDK
+    name: Build cammoves.grab.xdl64 · Windows x64 · C4D 2027 SDK
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -47,13 +47,18 @@ jobs:
       - name: Collect
         shell: pwsh
         run: |
-          $x = Get-ChildItem build, "$env:SDK_ROOT" -Recurse -Filter cammoves.grab.xlib -ErrorAction SilentlyContinue | Select-Object -First 1
-          if (-not $x) { throw "cammoves.grab.xlib not produced" }
+          # on Windows Cinema 4D modules end in .xdl64 (on macOS .xlib)
+          $x = Get-ChildItem build -Recurse -Filter cammoves.grab.xdl64 -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $x) { throw "cammoves.grab.xdl64 not produced" }
           New-Item -ItemType Directory out/cammoves.grab | Out-Null
           Copy-Item $x.FullName out/cammoves.grab/
           "built: $($x.FullName) $($x.Length) bytes"
-          (Get-FileHash out/cammoves.grab/cammoves.grab.xlib -Algorithm SHA256).Hash
-          dumpbin /headers out/cammoves.grab/cammoves.grab.xlib 2>$null | Select-String 'machine' | Select-Object -First 1
+          (Get-FileHash out/cammoves.grab/cammoves.grab.xdl64 -Algorithm SHA256).Hash
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath
+          $db = Get-ChildItem "$vs\VC\Tools\MSVC" -Recurse -Filter dumpbin.exe | Where-Object FullName -like '*Hostx64\x64*' | Select-Object -First 1
+          & $db.FullName /headers out/cammoves.grab/cammoves.grab.xdl64 | Select-String 'machine \(' | Select-Object -First 1
+          & $db.FullName /exports out/cammoves.grab/cammoves.grab.xdl64 | Select-String 'c4d_main' 
+          & $db.FullName /dependents out/cammoves.grab/cammoves.grab.xdl64 | Select-String '\.dll' 
 
       - uses: actions/upload-artifact@v4
         with:
