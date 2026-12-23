@@ -33,6 +33,9 @@
     <p><span lang="en">We answer within 2 business days, in English or Russian.</span><span lang="ru">Отвечаем в течение 2 рабочих дней на русском или английском.</span></p>
   </div>
 
+  <h2><span lang="en">Installing the plugin</span><span lang="ru">Установка плагина</span></h2>
+  <div id="inst"></div>
+
   <h2><span lang="en">Connection</span><span lang="ru">Подключение</span></h2>
   <div id="conn"></div>
 
@@ -47,11 +50,20 @@
 <script src="site.js"></script>
 <script>
 {
+const REL='https://github.com/0407marat-svg/CamMoves3D/releases/latest/download/';
 const S={
+ inst:[
+  ['Install on a Mac','Установить на Mac',
+   ['Close your 3D apps and download <a class="link" href="'+REL+'CamMoves3D-Install-Mac.zip">the installer for Mac</a>.','Unzip it and open CamMoves3D Installer.','Tick your apps and press Install. For Unity, choose the project folder.','Open the 3D app, then CamMoves3D on the iPhone on the same Wi-Fi. They connect on their own.'],
+   ['Закрой 3D-программы и скачай <a class="link" href="'+REL+'CamMoves3D-Install-Mac.zip">установщик для Mac</a>.','Распакуй архив и открой CamMoves3D Installer.','Отметь свои программы и нажми «Установить». Для Unity выбери папку проекта.','Открой 3D-программу, потом CamMoves3D на iPhone в той же сети Wi-Fi. Они соединятся сами.']],
+  ['Install on Windows (beta)','Установить на Windows (бета)',
+   ['Close your 3D apps, then download and open <a class="link" href="'+REL+'CamMoves3D-Install-Windows.exe">the installer for Windows</a>. It supports Blender, Cinema 4D 2027, Unity and Maya and is not yet tested on a real PC.','It is not signed yet, so Windows may warn you: click More info → Run anyway.','Tick your apps and keep “Allow the phone in Windows Firewall” on. For Unity, choose the project folder.','Open the 3D app, then CamMoves3D on the iPhone on the same Wi-Fi. They connect on their own.'],
+   ['Закрой 3D-программы, скачай и открой <a class="link" href="'+REL+'CamMoves3D-Install-Windows.exe">установщик для Windows</a>. Он поддерживает Blender, Cinema 4D 2027, Unity и Maya, на настоящем ПК ещё не проверен.','Он пока без подписи, поэтому Windows может предупредить: нажми «Подробнее» → «Выполнить в любом случае».','Отметь свои программы и оставь пункт «Разрешить телефон в брандмауэре Windows». Для Unity выбери папку проекта.','Открой 3D-программу, потом CamMoves3D на iPhone в той же сети Wi-Fi. Они соединятся сами.']]
+ ],
  conn:[
   ['The phone does not see the computer','Телефон не видит компьютер',
-   ['Press Start in the CamMoves3D panel of your 3D app first.','Phone and computer must be on the same Wi-Fi network (guest networks often block devices from seeing each other).','On iPhone: Settings → Privacy & Security → Local Network → turn on CamMoves3D.','On Windows: allow the 3D app in Windows Firewall for private networks.','Still nothing? Connect by USB cable, or scan the QR code shown in the plugin panel.'],
-   ['Сначала нажми Start в панели CamMoves3D в 3D-программе.','Телефон и компьютер должны быть в одной сети Wi-Fi (гостевые сети часто не дают устройствам видеть друг друга).','На iPhone: Настройки → Конфиденциальность и безопасность → Локальная сеть → включи CamMoves3D.','На Windows: разреши 3D-программу в брандмауэре для частных сетей.','Всё равно нет? Подключись по USB-кабелю или отсканируй QR-код из панели плагина.']],
+   ['Open the 3D app with the plugin installed first. The plugin starts by itself, there is nothing to press.','Phone and computer must be on the same Wi-Fi network (guest networks often block devices from seeing each other).','On iPhone: Settings → Privacy & Security → Local Network → turn on CamMoves3D.','On Windows: allow the 3D app in Windows Firewall for private networks.','Still nothing? Connect by USB cable, or scan the QR code shown in the plugin panel.'],
+   ['Сначала открой 3D-программу, в которой стоит плагин. Он запускается сам, нажимать ничего не нужно.','Телефон и компьютер должны быть в одной сети Wi-Fi (гостевые сети часто не дают устройствам видеть друг друга).','На iPhone: Настройки → Конфиденциальность и безопасность → Локальная сеть → включи CamMoves3D.','На Windows: разреши 3D-программу в брандмауэре для частных сетей.','Всё равно нет? Подключись по USB-кабелю или отсканируй QR-код из панели плагина.']],
   ['The connection dropped or freezes','Связь пропала или подвисает',
    ['Close CamMoves3D completely (swipe it up in the app switcher) and open it again. It reconnects by itself.','In the 3D app press Stop, then Start.','Use a USB cable for the most stable link and the lowest delay.'],
    ['Полностью закрой CamMoves3D (смахни вверх в переключателе приложений) и открой снова — он переподключится сам.','В 3D-программе нажми Stop, потом Start.','Для самой стабильной связи и минимальной задержки используй USB-кабель.']],
